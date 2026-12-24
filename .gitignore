@@ -9,3 +9,10 @@ credentials*
 secrets/
 *.log
 .DS_Store
+
+# Android / Gradle
+android/.gradle/
+android/app/build/
+android/build/
+local.properties
+*.apk

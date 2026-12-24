@@ -23,6 +23,12 @@ PYTHONPATH=../relay-sdk-client ./run.sh --url https://api.example.com/v1/ping
 ```
 Dry-run 也可用環境變數 `RELAY_DRY_RUN=1` 開啟。
 
+## Android demo UI
+`android/`：Kotlin/Compose demo，session 狀態 + 一鍵怪異
+request/response 測試（Flow 即時進度、雙層加密 mock 鏈路）。
+GitHub Actions KVM 模擬器自動跑並回傳截圖 artifact，
+見 [docs/android-demo.md](docs/android-demo.md)。
+
 ## 文件
 見 [docs/](docs/)。
 
@@ -34,3 +40,4 @@ Dry-run 也可用環境變數 `RELAY_DRY_RUN=1` 開啟。
 - 2026-12-24 v0.1.0-poc：初始示意 app（呼叫端、dry-run、smoke test、CI）。
 - 2026-12-24 v0.1.0-poc：README/docs 連結 PRODUCTION-PLAN 主副本（relay-market-api）。
 | 2026-12-24 | v0.1.0-poc | Git 工作規則：fetch/pull 先行、不開分支（docs/git-workflow.md） |
+| 2026-12-25 | v0.1.0-poc | Android demo UI：Compose + Flow 怪異測試 55 筆、Actions KVM 模擬器截圖 artifact |

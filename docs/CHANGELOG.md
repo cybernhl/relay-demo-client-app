@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.1.0-poc (2026-12-25)
+- 2026-12-25：Android demo UI（android/，Kotlin/Compose）：session 狀態、一鍵怪異 request/response 測試 55 筆、Kotlin Flow 即時進度、雙層加密 mock 鏈路；GitHub Actions KVM 模擬器 workflow（API 34 google_apis x86_64）截圖/logcat artifact
+
 ## v0.1.0-poc (2026-12-24)
 
 - 2026-12-24：Git 工作規則 docs/git-workflow.md（動手前 fetch/pull --rebase 同步、不開分支、禁止 force push）

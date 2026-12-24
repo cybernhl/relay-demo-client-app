@@ -1,0 +1,44 @@
+name: android-demo
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+      - name: Build demo APK (Gradle only in Actions)
+        working-directory: android
+        run: gradle :app:assembleDebug --stacktrace
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run demo on emulator, screenshot + result
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+            adb logcat -c
+            adb shell am start -n com.example.relaydemo/.MainActivity --ez autostart true
+            sleep 45
+            adb exec-out screencap -p > android-demo-screenshot.png
+            adb logcat -d > android-demo-logcat.txt
+            grep RELAY_DEMO_RESULT android-demo-logcat.txt
+            grep -q "RELAY_DEMO_RESULT.*PASS" android-demo-logcat.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-demo-result
+          path: |
+            android-demo-screenshot.png
+            android-demo-logcat.txt
+            android/app/build/outputs/apk/debug/app-debug.apk
