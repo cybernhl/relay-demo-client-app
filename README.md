@@ -26,5 +26,8 @@ Dry-run 也可用環境變數 `RELAY_DRY_RUN=1` 開啟。
 ## 文件
 見 [docs/](docs/)。
 
+> PoC 轉正式規劃：[PRODUCTION-PLAN（relay-market-api 主副本）](https://github.com/cybernhl/relay-market-api/blob/main/docs/PRODUCTION-PLAN.md)，本 repo 不複製內容。
+
 ## History / 變更歷史
 - 2026-12-24 v0.1.0-poc：初始示意 app（呼叫端、dry-run、smoke test、CI）。
+- 2026-12-24 v0.1.0-poc：README/docs 連結 PRODUCTION-PLAN 主副本（relay-market-api）。
