@@ -16,6 +16,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -32,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import com.example.relaydemo.core.TestEvent
 import com.example.relaydemo.core.WeirdCases
 import com.example.relaydemo.core.WeirdTestRunner
+import com.example.relaydemo.net.MatchFlow
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -49,6 +51,10 @@ fun DemoScreen(autostart: Boolean) {
     var done by remember { mutableIntStateOf(0) }
     var passed by remember { mutableIntStateOf(0) }
     var summary by remember { mutableStateOf("") }
+    var role by remember { mutableStateOf("client") }
+    var identity by remember { mutableStateOf("demo-" + "buyer-1") }
+    var code by remember { mutableStateOf("") }
+    var waiting by remember { mutableStateOf(false) }
     val lines = remember { mutableStateListOf<String>() }
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
@@ -78,12 +84,38 @@ fun DemoScreen(autostart: Boolean) {
         }
     }
 
+    fun runFlow(flow: kotlinx.coroutines.flow.Flow<String>) {
+        if (waiting) return
+        waiting = true; session = "waiting match"
+        scope.launch {
+            runCatching { flow.collect { line -> lines.add(line); session = line } }
+                .onFailure { lines.add("ERROR " + (it.message ?: it.toString())) }
+            waiting = false
+        }
+    }
     LaunchedEffect(autostart) { if (autostart) start() }
     LaunchedEffect(lines.size) { if (lines.isNotEmpty()) listState.animateScrollToItem(lines.lastIndex) }
 
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         Text("Relay SDK Demo", style = MaterialTheme.typography.headlineMedium)
         Text("Session: $session")
+        Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+            Button(onClick = { role = "client"; identity = "demo-" + "buyer-1" }, enabled = !waiting) { Text("買方 client") }
+            Button(onClick = { role = "server"; identity = "seller-" + "8f2" }, enabled = !waiting) { Text("賣方 server") }
+        }
+        OutlinedTextField(identity, { identity = it }, label = { Text("SDK 身分（與商城相同）") },
+            modifier = Modifier.fillMaxWidth())
+        Button(onClick = { runFlow(MatchFlow().waitForMatch(identity.trim(), role)) },
+            enabled = !waiting, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+            Text(if (waiting) "等待媒合中…" else "開始等待媒合（SDK 內建 init）")
+        }
+        Row(Modifier.fillMaxWidth()) {
+            OutlinedTextField(code, { code = it }, label = { Text("輔助配對碼") },
+                modifier = Modifier.weight(1f))
+            Button(onClick = { runFlow(MatchFlow().claimByCode(code.trim())) }, enabled = !waiting) {
+                Text("領取")
+            }
+        }
         Row(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
             Button(onClick = { start() }, enabled = !running) {
                 Text(if (running) "Testing…" else "開始怪異 request/response 測試")

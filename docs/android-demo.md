@@ -29,3 +29,7 @@ workflow 才綠。
 
 手動驗證：Actions 頁看 android-demo job，下載 artifact 看截圖；
 或本機 Android Studio 開 `android/` 執行，按按鍵看 Flow 即時進度。
+
+## 全流程（雙手機）
+
+買方手機選 client/身分 demo-buyer-1、賣方選 server/seller-8f2，按「開始等待媒合」；電腦商城購買後自動 ack/交握/demo/回報。配對碼為輔助領取。手冊見 relay-market-api docs/gen1-full-flow-test.md。

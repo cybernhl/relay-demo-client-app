@@ -1,3 +1,7 @@
+## 2026-12-25 Android 全流程
+
+- net/MqttLite.kt（MQTT TLS QoS0）、net/MatchFlow.kt（等待媒合/配對碼領取→ack→hello→怪異 demo→回報）、MainActivity 角色/身分/配對碼 UI、INTERNET 權限；盲寫，Actions KVM 驗證
+
 # Changelog
 
 ## v0.1.0-poc (2026-12-25)
