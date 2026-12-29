@@ -10,6 +10,9 @@
 
 # Changelog
 
+## 2026-12-29 流程標示更正
+- 流程標示更正：解密拿 token 是 server-sdk 解密（demo-server Debug 可看解密內容），解密結果給 client-sdk，demo-client 看到解密 body 內的 access_token。
+
 ## v0.4.0-poc (2026-12-29)
 - 場景庫 chips（登入帳密→access_token、OTP、付款、怪異形狀等 14 種）、client_id 欄位、access_token 擷取顯示。
 

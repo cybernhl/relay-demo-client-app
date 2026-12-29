@@ -36,3 +36,5 @@ access_token）、註冊、OTP、付款、refresh token、查詢訂單、GraphQL
 超長字串、空值/null/邊界數字、注入形狀字串、控制字元、RTL/組合字元、
 base64 上傳 metadata、裝置資訊。client_id 需先在 server UI 新增並設 key
 （或按 server 的「產生示範 clients」用 demo-client-1）。
+
+> 流程標示更正：解密拿 token 是 server-sdk 解密（demo-server Debug 可看解密內容），解密結果給 client-sdk，demo-client 看到解密 body 內的 access_token。

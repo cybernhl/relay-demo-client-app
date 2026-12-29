@@ -50,9 +50,9 @@ object ClientFlow {
             if (status != 200 || plainRespond == null) {
                 onStep(FlowStep("5. server-sdk 解密失敗（$status）", false, body)); false
             } else {
-                onStep(FlowStep("5. server-sdk 解密 → client UI 顯示明碼 respond", true, plainRespond))
+                onStep(FlowStep("5. server-sdk 解密 respond（demo-server Debug 可看解密內容）→ 解密結果給 client-sdk", true, plainRespond))
                 JsonMini.stringField(plainRespond, "access_token")?.let {
-                    onStep(FlowStep("取得 access_token", true, it))
+                    onStep(FlowStep("demo-client 看到解密 body 內的 access_token", true, it))
                 }
                 true
             }

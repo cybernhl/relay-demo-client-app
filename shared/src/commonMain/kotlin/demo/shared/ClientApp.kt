@@ -32,8 +32,7 @@ fun ClientApp() {
                verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("Relay Demo Client（CMP+KMP）", style = MaterialTheme.typography.headlineSmall)
             Text("常見 app 流程與怪異 request/respond 場景：明碼（如登入帳密）→ server-sdk 用該 client 的 key 加密" +
-                 " → client-sdk 自動 post 密文（預設 mock，可改內部網址）→ 加密 respond → server-sdk 解密" +
-                 " → 顯示明碼 respond（如 access_token）。先在 server UI 新增同名 client_id 並設定 key。")
+                 " → client-sdk 自動 post 密文（預設 mock，可改內部網址）→ 加密 respond → server-sdk 解密（demo-server Debug 可看）→ 解密結果給 client-sdk，demo-client 看到解密 body 內的 access_token。先在 server UI 新增同名 client_id 並設定 key。")
             Row(Modifier.horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Scenarios.all.forEach { scenario ->
