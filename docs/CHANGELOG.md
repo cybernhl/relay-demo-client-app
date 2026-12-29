@@ -10,6 +10,9 @@
 
 # Changelog
 
+## v0.4.0-poc (2026-12-29)
+- 場景庫 chips（登入帳密→access_token、OTP、付款、怪異形狀等 14 種）、client_id 欄位、access_token 擷取顯示。
+
 ## v0.3.0-poc (2026-12-29)
 - CMP+KMP client demo：core（ClientFlow 五步）+ shared UI（明碼 request/post URL 可改/逐步顯示）+ app/desktop + app/androidApp，Actions cmp workflow 出 desktop-jar 與 android-apk。
 

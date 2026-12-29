@@ -29,3 +29,10 @@ app/androidApp/ Android 入口（ComponentActivity + setContent）
 4. Android 模擬器連 host 把 `127.0.0.1` 改 `10.0.2.2`；真機改 server 機器 IP。
 
 舊 `android/`（怪異測試 + init 等待媒合）與 Python 版保留，envelope 互通。
+
+## 場景庫（v0.4）
+UI 上方 chips 可選常見 app 流程與怪異場景：登入帳密（解密後顯示
+access_token）、註冊、OTP、付款、refresh token、查詢訂單、GraphQL、
+超長字串、空值/null/邊界數字、注入形狀字串、控制字元、RTL/組合字元、
+base64 上傳 metadata、裝置資訊。client_id 需先在 server UI 新增並設 key
+（或按 server 的「產生示範 clients」用 demo-client-1）。

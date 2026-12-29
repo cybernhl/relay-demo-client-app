@@ -1,7 +1,7 @@
 # relay-demo-client-app
 
 ![CI](https://github.com/cybernhl/relay-demo-client-app/actions/workflows/ci.yml/badge.svg)
-Version: v0.3.0-poc
+Version: v0.4.0-poc
 
 Demo client application built on the client SDK — example caller
 that sends requests through a matched session.
@@ -99,3 +99,4 @@ core / shared / app 分層（對齊 chat 專案）：`core/` KMP 邏輯、`share
 - 2026-12-29 v0.1.0-poc：public 前整理：README 結構圖/職責表/文件索引、LICENSE 佔位提醒；secret 與 transport 洩漏掃描。
 | 2026-12-29 | v0.2.0-poc | 明碼送出 demo web UI：明碼 request→server key 加密→自動 POST 密文到可設定 post URL（預設 mock）→加密 respond→server 解密→顯示明碼 respond，每步驟逐卡顯示；Android 同步 KeyFlow 區段（模擬器預設 10.0.2.2）；修 README 傳輸詞彙使 public-surface smoke test 回綠 |
 | 2026-12-29 | v0.3.0-poc | CMP+KMP client demo：core（ClientFlow 五步）+ shared UI（明碼 request/post URL 可改/逐步顯示）+ app/desktop + app/androidApp，Actions cmp workflow 出 desktop-jar 與 android-apk（docs/cmp.md） |
+| 2026-12-29 | v0.4.0-poc | 場景庫 chips（登入帳密→access_token、OTP、付款、怪異形狀等 14 種）、client_id 欄位、access_token 擷取顯示 |
