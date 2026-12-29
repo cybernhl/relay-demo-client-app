@@ -1,7 +1,7 @@
 # relay-demo-client-app
 
 ![CI](https://github.com/cybernhl/relay-demo-client-app/actions/workflows/ci.yml/badge.svg)
-Version: v0.2.0-poc
+Version: v0.3.0-poc
 
 Demo client application built on the client SDK — example caller
 that sends requests through a matched session.
@@ -74,6 +74,9 @@ request/response 測試（Flow 即時進度、雙層加密 mock 鏈路）。
 GitHub Actions KVM 模擬器自動跑並回傳截圖 artifact，
 見 [docs/android-demo.md](docs/android-demo.md)。
 
+## 快速開始：CMP+KMP app（Android + Desktop JVM）
+core / shared / app 分層（對齊 chat 專案）：`core/` KMP 邏輯、`shared/` CMP 共用 UI、`app/desktop/` Desktop 入口、`app/androidApp/` Android 入口。Desktop `./gradlew :desktop:run`；Android APK 下載 Actions `cmp` workflow 的 `android-apk` artifact（或 `:androidApp:assembleDebug`）。詳見 [docs/cmp.md](docs/cmp.md)。
+
 ## 文件索引
 
 - [docs/README.md](docs/README.md)：文件總索引
@@ -95,3 +98,4 @@ GitHub Actions KVM 模擬器自動跑並回傳截圖 artifact，
 | 2026-12-25 | v0.1.0-poc | Android 全流程：SDK 內建 init 等待媒合（角色/身分選擇）、收到通知自動 ack/交握/怪異 demo/回報結算，配對碼輔助領取；傳輸模組 + MatchFlow 模組化 |
 - 2026-12-29 v0.1.0-poc：public 前整理：README 結構圖/職責表/文件索引、LICENSE 佔位提醒；secret 與 transport 洩漏掃描。
 | 2026-12-29 | v0.2.0-poc | 明碼送出 demo web UI：明碼 request→server key 加密→自動 POST 密文到可設定 post URL（預設 mock）→加密 respond→server 解密→顯示明碼 respond，每步驟逐卡顯示；Android 同步 KeyFlow 區段（模擬器預設 10.0.2.2）；修 README 傳輸詞彙使 public-surface smoke test 回綠 |
+| 2026-12-29 | v0.3.0-poc | CMP+KMP client demo：core（ClientFlow 五步）+ shared UI（明碼 request/post URL 可改/逐步顯示）+ app/desktop + app/androidApp，Actions cmp workflow 出 desktop-jar 與 android-apk（docs/cmp.md） |

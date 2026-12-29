@@ -10,6 +10,9 @@
 
 # Changelog
 
+## v0.3.0-poc (2026-12-29)
+- CMP+KMP client demo：core（ClientFlow 五步）+ shared UI（明碼 request/post URL 可改/逐步顯示）+ app/desktop + app/androidApp，Actions cmp workflow 出 desktop-jar 與 android-apk。
+
 ## v0.2.0-poc (2026-12-29)
 - 明碼送出 demo web UI（`./run.sh --ui`，預設 127.0.0.1:8792）：明碼
   request 欄位、server demo URL、可設定 post URL（預設 server demo
