@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import com.example.relaydemo.core.TestEvent
 import com.example.relaydemo.core.WeirdCases
 import com.example.relaydemo.core.WeirdTestRunner
+import com.example.relaydemo.net.KeyFlow
 import com.example.relaydemo.net.MatchFlow
 import kotlinx.coroutines.launch
 
@@ -55,6 +56,10 @@ fun DemoScreen(autostart: Boolean) {
     var identity by remember { mutableStateOf("demo-" + "buyer-1") }
     var code by remember { mutableStateOf("") }
     var waiting by remember { mutableStateOf(false) }
+    var plainReq by remember { mutableStateOf(KeyFlow.DEFAULT_PLAIN) }
+    var serverUrl by remember { mutableStateOf(KeyFlow.DEFAULT_SERVER_URL) }
+    var postUrl by remember { mutableStateOf(KeyFlow.DEFAULT_POST_URL) }
+    var keyRunning by remember { mutableStateOf(false) }
     val lines = remember { mutableStateListOf<String>() }
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
@@ -115,6 +120,31 @@ fun DemoScreen(autostart: Boolean) {
             Button(onClick = { runFlow(MatchFlow().claimByCode(code.trim())) }, enabled = !waiting) {
                 Text("領取")
             }
+        }
+        Text("Key 加密流程（server UI 先設 key）",
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(top = 10.dp))
+        OutlinedTextField(plainReq, { plainReq = it }, label = { Text("明碼 request") },
+            modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(serverUrl, { serverUrl = it },
+            label = { Text("Server demo URL（加密/解密端）") },
+            modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(postUrl, { postUrl = it },
+            label = { Text("Post URL（密文打出目標，實測改內部網址）") },
+            modifier = Modifier.fillMaxWidth())
+        Button(onClick = {
+            if (!keyRunning) {
+                keyRunning = true
+                scope.launch {
+                    runCatching {
+                        KeyFlow.run(plainReq, serverUrl, postUrl)
+                            .collect { line -> lines.add(line) }
+                    }.onFailure { lines.add("ERROR " + (it.message ?: it.toString())) }
+                    keyRunning = false
+                }
+            }
+        }, enabled = !keyRunning, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+            Text(if (keyRunning) "執行中…" else "送出明碼 request（加密→打出→解密）")
         }
         Row(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
             Button(onClick = { start() }, enabled = !running) {

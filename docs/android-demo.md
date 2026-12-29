@@ -33,3 +33,12 @@ workflow 才綠。
 ## 全流程（雙手機）
 
 買方手機選 client/身分 demo-buyer-1、賣方選 server/seller-8f2，按「開始等待媒合」；電腦商城購買後自動 ack/交握/demo/回報。配對碼為輔助領取。手冊見 relay-market-api docs/gen1-full-flow-test.md。
+
+## Key 加密流程區段（2026-12-29，同步 web UI）
+畫面新增「Key 加密流程」：明碼 request、Server demo URL、Post URL
+三欄位（模擬器預設 `http://10.0.2.2:8791` 與其 `/mock-api/echo`，
+連 host 上跑的兩個 Python demo；真機改 LAN IP / 內部網址），按送出
+後 `net/KeyFlow.kt` 依序顯示明碼→密文→打出→加密 respond→解密
+respond，失敗顯示錯誤行。本機不持有 key。需先在 server demo web UI
+設定 key。Actions 模擬器不 autostart 此流程（無 server demo 在
+runner 上），僅編譯驗證；實跑需 host 先起雙 Python demo。

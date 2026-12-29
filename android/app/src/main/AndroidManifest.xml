@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
-    <application android:label="Relay Demo" android:theme="@style/Theme.RelayDemo">
+    <!-- cleartext allowed for the local demo link (host 10.0.2.2 / LAN test URL) -->
+    <application android:label="Relay Demo" android:theme="@style/Theme.RelayDemo"
+        android:usesCleartextTraffic="true">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

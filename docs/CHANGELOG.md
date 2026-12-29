@@ -1,8 +1,30 @@
+## 2026-12-29 public 前整理
+
+- README 補結構圖（core/shared/app 分層對照）、模組職責表、快速開始、文件索引；LICENSE proprietary 佔位提醒（授權待 owner 決定）
+- secret 掃描（工作樹 + git history）：無真實密碼/token/私鑰，命中皆範例/測試佔位值
+- transport 洩漏檢查：公開面（README/plugin/demo）維持中性用語；技術文件與程式碼內部實作細節屬內部文件，public 前由 owner 決定揭露範圍
+
 ## 2026-12-25 Android 全流程
 
 - net/MqttLite.kt（MQTT TLS QoS0）、net/MatchFlow.kt（等待媒合/配對碼領取→ack→hello→怪異 demo→回報）、MainActivity 角色/身分/配對碼 UI、INTERNET 權限；盲寫，Actions KVM 驗證
 
 # Changelog
+
+## v0.2.0-poc (2026-12-29)
+- 明碼送出 demo web UI（`./run.sh --ui`，預設 127.0.0.1:8792）：明碼
+  request 欄位、server demo URL、可設定 post URL（預設 server demo
+  mock API server，實測改內部網址）；送出後自動完成
+  加密→打出密文→加密 respond→server 解密→顯示明碼 respond，
+  每步驟逐卡顯示、失敗停步顯示錯誤；真 SDK facade（PYTHONPATH）
+  偵測狀態標示（demo 內建鏈路與真 SDK session 分開標明）。
+- `app/flow.py`（可注入 transport 的流程邏輯）+ `app/envelope.py`
+  （與 server demo 共用格式；client 不持 key，僅驗 envelope 形狀）。
+- Android 同步：KeyFlow 區段（明碼/server URL/post URL 欄位 + 送出，
+  步驟逐行顯示；模擬器預設 10.0.2.2；cleartext 允許本機 demo 鏈路）。
+  Gradle 只走 Actions；server demo 無 Android 版（web UI only）。
+- tests/test_demo_flow.py（全流程步驟、未設 key 停步、非 envelope
+  回應停步）；CI 一併跑。修 README History 傳輸詞彙，public-surface
+  smoke test 回綠（2026-12-25 起既有紅燈）。
 
 ## v0.1.0-poc (2026-12-25)
 - 2026-12-25：Android demo UI（android/，Kotlin/Compose）：session 狀態、一鍵怪異 request/response 測試 55 筆、Kotlin Flow 即時進度、雙層加密 mock 鏈路；GitHub Actions KVM 模擬器 workflow（API 34 google_apis x86_64）截圖/logcat artifact

@@ -16,7 +16,14 @@ def main():
     ap.add_argument("--dry-run", action="store_true",
                     help="print the request instead of sending it")
     ap.add_argument("--config", default="config.example.json")
+    ap.add_argument("--ui", action="store_true",
+                    help="serve the plain-request demo web UI")
+    ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--port", type=int, default=8792)
     args = ap.parse_args()
+    if args.ui:
+        from app.demo_ui import serve
+        return serve(args.host, args.port)
     req = build_request(args)
     if args.dry_run or os.environ.get("RELAY_DRY_RUN") == "1":
         print(f"[println] {req['method']} {req['url']}")
