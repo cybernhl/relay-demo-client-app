@@ -1,5 +1,13 @@
 ## 2026-12-29 public 前整理
 
+## v0.5.0-poc (2026-12-29)
+- 假裝服務場景：`app/fake_scenarios.py` 24 步序列（config→錯密碼→登入拿
+  token→header 帶 token 查 /me→探索配對訊息送禮→儲值訂單付款→抽卡簽到→
+  refresh→登出，含負面步驟），`scenarios/fake-service.json` 匯出，
+  `scripts/simulate_fake_service.py` 全流程模擬 runner（實跑 24/24）。
+- `app/flow.py` run_flow 加 client_id 參數（多組 keys 時帶給 server）。
+  文件 docs/fake-service-scenarios.md；tests/test_fake_scenarios.py 入 CI。
+
 - README 補結構圖（core/shared/app 分層對照）、模組職責表、快速開始、文件索引；LICENSE proprietary 佔位提醒（授權待 owner 決定）
 - secret 掃描（工作樹 + git history）：無真實密碼/token/私鑰，命中皆範例/測試佔位值
 - transport 洩漏檢查：公開面（README/plugin/demo）維持中性用語；技術文件與程式碼內部實作細節屬內部文件，public 前由 owner 決定揭露範圍

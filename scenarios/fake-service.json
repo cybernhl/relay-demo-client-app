@@ -1,0 +1,438 @@
+{
+  "service": "心動星球 HeartPlanet（假裝服務：交友+遊戲儲值）",
+  "planning_doc": "relay-demo-server-app docs/fake-service-api.md",
+  "ingress": "POST /mock-api/fake-service?client_id=<id>（裸 envelope）",
+  "steps": [
+    {
+      "id": "config",
+      "title": "app 啟動抓設定（免登入）",
+      "method": "GET",
+      "path": "/api/v1/config/app",
+      "headers": [],
+      "query": [],
+      "body": {},
+      "expect_status": 200,
+      "extract": {}
+    },
+    {
+      "id": "login_wrong",
+      "title": "錯密碼登入（預期 401）",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "headers": [],
+      "query": [],
+      "body": {
+        "username": "{{username}}",
+        "password": "wrong-password"
+      },
+      "expect_status": 401,
+      "extract": {}
+    },
+    {
+      "id": "login",
+      "title": "帳密明碼登入 → 拿 access_token",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "headers": [],
+      "query": [],
+      "body": {
+        "username": "{{username}}",
+        "password": "{{password}}",
+        "device": {
+          "platform": "android",
+          "model": "Pixel (fake)",
+          "app_version": "1.2.0"
+        }
+      },
+      "expect_status": 200,
+      "extract": {
+        "access_token": "data.access_token",
+        "refresh_token": "data.refresh_token"
+      }
+    },
+    {
+      "id": "me",
+      "title": "header 帶 token 查個人資訊",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "headers": [
+        [
+          "Authorization",
+          "Bearer {{access_token}}"
+        ]
+      ],
+      "query": [],
+      "body": {},
+      "expect_status": 200,
+      "extract": {}
+    },
+    {
+      "id": "me_patch",
+      "title": "改暱稱/自介（unicode+emoji）",
+      "method": "PATCH",
+      "path": "/api/v1/me",
+      "headers": [
+        [
+          "Authorization",
+          "Bearer {{access_token}}"
+        ]
+      ],
+      "query": [],
+      "body": {
+        "nickname": "小葵 🌻✨",
+        "bio": "明天模擬測試中",
+        "tags": [
+          "示範",
+          "模擬"
+        ]
+      },
+      "expect_status": 200,
+      "extract": {}
+    },
+    {
+      "id": "wallet_before",
+      "title": "查錢包與帳本",
+      "method": "GET",
+      "path": "/api/v1/me/wallet",
+      "headers": [
+        [
+          "Authorization",
+          "Bearer {{access_token}}"
+        ]
+      ],
+      "query": [],
+      "body": {},
+      "expect_status": 200,
+      "extract": {
+        "coins_before": "data.coins"
+      }
+    },
+    {
+      "id": "discover",
+      "title": "交友探索卡片（分頁）",
+      "method": "GET",
+      "path": "/api/v1/dating/discover",
+      "headers": [
+        [
+          "Authorization",
+          "Bearer {{access_token}}"
+        ]
+      ],
+      "query": [
+        [
+          "limit",
+          "2"
+        ]
+      ],
+      "body": {},
+      "expect_status": 200,
+      "extract": {
+        "next_cursor": "data.next_cursor"
+      }
+    },
+    {
+      "id": "discover_page2",
+      "title": "探索第二頁（cursor）",
+      "method": "GET",
+      "path": "/api/v1/dating/discover",
+      "headers": [
+        [
+          "Authorization",
+          "Bearer {{access_token}}"
+        ]
+      ],
+      "query": [
+        [
+          "limit",
+          "2"
+        ],
+        [
+          "cursor",
+          "{{next_cursor}}"
+        ]
+      ],
+      "body": {},
+      "expect_status": 200,
+      "extract": {}
+    },
+    {
+      "id": "swipe",
+      "title": "滑卡 like → 配對成功",
+      "method": "POST",
+      "path": "/api/v1/dating/swipe",
+      "headers": [
+        [
+          "Authorization",
+          "Bearer {{access_token}}"
+        ]
+      ],
+      "query": [],
+      "body": {
+        "target_id": "u_1001",
+        "action": "like"
+      },
+      "expect_status": 200,
+      "extract": {
+        "match_id": "data.match.match_id"
+      }
+    },
+    {
+      "id": "message",
+      "title": "配對後送訊息",
+      "method": "POST",
+      "path": "/api/v1/dating/matches/{{match_id}}/messages",
+      "headers": [
+        [
+          "Authorization",
+          "Bearer {{access_token}}"
+        ]
+      ],
+      "query": [],
+      "body": {
+        "text": "嗨 👋 明天一起模擬測試嗎？"
+      },
+      "expect_status": 201,
+      "extract": {}
+    },
+    {
+      "id": "gifts",
+      "title": "禮物目錄",
+      "method": "GET",
+      "path": "/api/v1/dating/gifts",
+      "headers": [
+        [
+          "Authorization",
+          "Bearer {{access_token}}"
+        ]
+      ],
+      "query": [],
+      "body": {},
+      "expect_status": 200,
+      "extract": {}
+    },
+    {
+      "id": "gift_send",
+      "title": "送禮扣金幣",
+      "method": "POST",
+      "path": "/api/v1/dating/gifts/send",
+      "headers": [
+        [
+          "Authorization",
+          "Bearer {{access_token}}"
+        ]
+      ],
+      "query": [],
+      "body": {
+        "target_id": "u_1001",
+        "gift_id": "rose",
+        "qty": 2
+      },
+      "expect_status": 200,
+      "extract": {}
+    },
+    {
+      "id": "catalog",
+      "title": "儲值方案目錄",
+      "method": "GET",
+      "path": "/api/v1/game/catalog",
+      "headers": [
+        [
+          "Authorization",
+          "Bearer {{access_token}}"
+        ]
+      ],
+      "query": [],
+      "body": {},
+      "expect_status": 200,
+      "extract": {}
+    },
+    {
+      "id": "order_create",
+      "title": "建儲值訂單（冪等鍵）",
+      "method": "POST",
+      "path": "/api/v1/game/topup/orders",
+      "headers": [
+        [
+          "Authorization",
+          "Bearer {{access_token}}"
+        ]
+      ],
+      "query": [],
+      "body": {
+        "pack_id": "coins_m",
+        "channel": "linepay",
+        "idempotency_key": "simulate-{{run_id}}"
+      },
+      "expect_status": 201,
+      "extract": {
+        "order_id": "data.order_id"
+      }
+    },
+    {
+      "id": "order_pay_decline",
+      "title": "付款被拒（預期 402）",
+      "method": "POST",
+      "path": "/api/v1/game/topup/orders/{{order_id}}/pay",
+      "headers": [
+        [
+          "Authorization",
+          "Bearer {{access_token}}"
+        ]
+      ],
+      "query": [],
+      "body": {
+        "method_token": "tok_fake_decline"
+      },
+      "expect_status": 402,
+      "extract": {}
+    },
+    {
+      "id": "order_pay",
+      "title": "付款成功入帳",
+      "method": "POST",
+      "path": "/api/v1/game/topup/orders/{{order_id}}/pay",
+      "headers": [
+        [
+          "Authorization",
+          "Bearer {{access_token}}"
+        ]
+      ],
+      "query": [],
+      "body": {
+        "method_token": "tok_fake_ok"
+      },
+      "expect_status": 200,
+      "extract": {}
+    },
+    {
+      "id": "gacha",
+      "title": "抽卡十連（扣寶石、保底）",
+      "method": "POST",
+      "path": "/api/v1/game/gacha/draw",
+      "headers": [
+        [
+          "Authorization",
+          "Bearer {{access_token}}"
+        ]
+      ],
+      "query": [],
+      "body": {
+        "count": 10
+      },
+      "expect_status": 200,
+      "extract": {}
+    },
+    {
+      "id": "checkin",
+      "title": "每日簽到領金幣",
+      "method": "POST",
+      "path": "/api/v1/game/checkin",
+      "headers": [
+        [
+          "Authorization",
+          "Bearer {{access_token}}"
+        ]
+      ],
+      "query": [],
+      "body": {},
+      "expect_status": 200,
+      "extract": {}
+    },
+    {
+      "id": "notifications",
+      "title": "通知清單",
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "headers": [
+        [
+          "Authorization",
+          "Bearer {{access_token}}"
+        ]
+      ],
+      "query": [],
+      "body": {},
+      "expect_status": 200,
+      "extract": {}
+    },
+    {
+      "id": "refresh",
+      "title": "refresh 輪換換新 token",
+      "method": "POST",
+      "path": "/api/v1/auth/refresh",
+      "headers": [],
+      "query": [],
+      "body": {
+        "refresh_token": "{{refresh_token}}"
+      },
+      "expect_status": 200,
+      "extract": {
+        "access_token": "data.access_token",
+        "refresh_token": "data.refresh_token"
+      }
+    },
+    {
+      "id": "me_after_refresh",
+      "title": "用新 token 查 /me",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "headers": [
+        [
+          "Authorization",
+          "Bearer {{access_token}}"
+        ]
+      ],
+      "query": [],
+      "body": {},
+      "expect_status": 200,
+      "extract": {}
+    },
+    {
+      "id": "wallet_after",
+      "title": "查錢包（核對入帳/扣款）",
+      "method": "GET",
+      "path": "/api/v1/me/wallet",
+      "headers": [
+        [
+          "Authorization",
+          "Bearer {{access_token}}"
+        ]
+      ],
+      "query": [],
+      "body": {},
+      "expect_status": 200,
+      "extract": {}
+    },
+    {
+      "id": "logout",
+      "title": "登出撤銷 token",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "headers": [
+        [
+          "Authorization",
+          "Bearer {{access_token}}"
+        ]
+      ],
+      "query": [],
+      "body": {},
+      "expect_status": 200,
+      "extract": {}
+    },
+    {
+      "id": "me_after_logout",
+      "title": "登出後 token 失效（預期 401）",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "headers": [
+        [
+          "Authorization",
+          "Bearer {{access_token}}"
+        ]
+      ],
+      "query": [],
+      "body": {},
+      "expect_status": 401,
+      "extract": {}
+    }
+  ]
+}

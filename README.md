@@ -100,3 +100,4 @@ core / shared / app 分層（對齊 chat 專案）：`core/` KMP 邏輯、`share
 | 2026-12-29 | v0.2.0-poc | 明碼送出 demo web UI：明碼 request→server key 加密→自動 POST 密文到可設定 post URL（預設 mock）→加密 respond→server 解密→顯示明碼 respond，每步驟逐卡顯示；Android 同步 KeyFlow 區段（模擬器預設 10.0.2.2）；修 README 傳輸詞彙使 public-surface smoke test 回綠 |
 | 2026-12-29 | v0.3.0-poc | CMP+KMP client demo：core（ClientFlow 五步）+ shared UI（明碼 request/post URL 可改/逐步顯示）+ app/desktop + app/androidApp，Actions cmp workflow 出 desktop-jar 與 android-apk（docs/cmp.md） |
 | 2026-12-29 | v0.4.0-poc | 場景庫 chips（登入帳密→access_token、OTP、付款、怪異形狀等 14 種）、client_id 欄位、access_token 擷取顯示 |
+| 2026-12-29 | v0.5.0-poc | 假裝服務場景 24 步（明碼 KV→加密→自動打 mock→解密擷取 token 串接，scripts/simulate_fake_service.py + scenarios/fake-service.json） |

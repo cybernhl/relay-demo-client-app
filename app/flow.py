@@ -48,7 +48,7 @@ def _err_text(body):
     return str(body)[:300]
 
 
-def run_flow(plain, server_url, post_url, post=post_json):
+def run_flow(plain, server_url, post_url, post=post_json, client_id=None):
     steps = []
 
     def step(step_id, title, ok, detail="", payload=None):
@@ -68,7 +68,8 @@ def run_flow(plain, server_url, post_url, post=post_json):
     step("plain", "1. client UI 明碼 request", True, payload=plain)
 
     try:
-        status, body = post(server_url + "/api/encrypt-request", {"plain": plain})
+        status, body = post(server_url + "/api/encrypt-request",
+                            {"plain": plain, "client_id": client_id})
     except Exception as exc:
         return fail("ciphertext", "2. server 用 key 加密",
                     f"連不上 server demo（{server_url}）：{exc}")
@@ -101,7 +102,8 @@ def run_flow(plain, server_url, post_url, post=post_json):
 
     try:
         status, body = post(server_url + "/api/decrypt-respond",
-                            {"envelope": respond_envelope})
+                            {"envelope": respond_envelope,
+                             "client_id": client_id})
     except Exception as exc:
         return fail("decrypted", "5. server 用 key 解密 respond",
                     f"連不上 server demo（{server_url}）：{exc}")
