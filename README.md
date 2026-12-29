@@ -19,7 +19,11 @@ that sends requests through a matched session.
 
 ```
 relay-demo-client-app/
-├── app/main.py         Python 示意呼叫端（送請求、印加工後回應、dry-run）
+├── app/
+│   ├── main.py         Python 示意呼叫端（送請求、印加工後回應、dry-run）
+│   ├── demo_ui.py      明碼送出 demo web UI（逐步顯示）
+│   ├── flow.py         key-envelope 流程編排
+│   └── envelope.py     demo 密文 envelope 解包
 ├── android/            Kotlin/Compose demo UI（session 狀態、怪異測試、
 │                       init 等待媒合、自動 ack/交握/回報；Actions KVM 驗證）
 ├── config.example.json 設定範例（真值與密鑰不入 repo）
@@ -31,6 +35,7 @@ relay-demo-client-app/
 | 模組 | 職責 |
 |---|---|
 | `app/main.py` | 最小整合範例：呼叫 SDK 請求介面 |
+| `app/demo_ui.py` / `flow.py` | 明碼→加密→POST 密文→解密顯示的 demo 流程（client 不持有 key） |
 | `android/` | 手機 demo：角色/身分選擇、媒合等待、怪異 request/response 測試 |
 | `run.sh` | 一鍵啟動；正式送出需 client SDK 在 PYTHONPATH |
 
